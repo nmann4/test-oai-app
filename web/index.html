@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AG Grid Preview</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f5f5f5;
+      }
+
+      .preview-header {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .preview-header h1 {
+        margin: 0 0 10px 0;
+        color: #333;
+      }
+
+      .preview-header p {
+        margin: 0;
+        color: #666;
+      }
+
+      #root {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-header">
+      <h1>🔍 AG Grid Component Preview</h1>
+      <p>Development mode with mock data</p>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="module">
+      // Mock the window.openai API before loading the app
+      window.openai = {
+        toolOutput: {
+          rows: [
+            {
+              id: "1",
+              name: "Alice Johnson",
+              email: "alice.johnson@company.com",
+              department: "Engineering",
+              status: "active",
+              joinDate: "2020-03-15",
+              salary: 95000,
+            },
+            {
+              id: "2",
+              name: "Bob Smith",
+              email: "bob.smith@company.com",
+              department: "Sales",
+              status: "active",
+              joinDate: "2019-07-22",
+              salary: 75000,
+            },
+            {
+              id: "3",
+              name: "Carol White",
+              email: "carol.white@company.com",
+              department: "Marketing",
+              status: "active",
+              joinDate: "2021-01-10",
+              salary: 68000,
+            },
+            {
+              id: "4",
+              name: "David Brown",
+              email: "david.brown@company.com",
+              department: "Engineering",
+              status: "inactive",
+              joinDate: "2018-05-30",
+              salary: 110000,
+            },
+            {
+              id: "5",
+              name: "Emma Davis",
+              email: "emma.davis@company.com",
+              department: "HR",
+              status: "active",
+              joinDate: "2020-11-18",
+              salary: 62000,
+            },
+            {
+              id: "6",
+              name: "Frank Miller",
+              email: "frank.miller@company.com",
+              department: "Engineering",
+              status: "active",
+              joinDate: "2022-02-14",
+              salary: 88000,
+            },
+            {
+              id: "7",
+              name: "Grace Wilson",
+              email: "grace.wilson@company.com",
+              department: "Sales",
+              status: "active",
+              joinDate: "2019-09-05",
+              salary: 82000,
+            },
+            {
+              id: "8",
+              name: "Henry Moore",
+              email: "henry.moore@company.com",
+              department: "Marketing",
+              status: "inactive",
+              joinDate: "2017-12-01",
+              salary: 71000,
+            },
+            {
+              id: "9",
+              name: "Ivy Taylor",
+              email: "ivy.taylor@company.com",
+              department: "HR",
+              status: "active",
+              joinDate: "2021-06-23",
+              salary: 58000,
+            },
+            {
+              id: "10",
+              name: "Jack Anderson",
+              email: "jack.anderson@company.com",
+              department: "Engineering",
+              status: "active",
+              joinDate: "2020-08-17",
+              salary: 98000,
+            },
+            {
+              id: "11",
+              name: "Kate Thomas",
+              email: "kate.thomas@company.com",
+              department: "Sales",
+              status: "active",
+              joinDate: "2022-03-09",
+              salary: 73000,
+            },
+            {
+              id: "12",
+              name: "Leo Jackson",
+              email: "leo.jackson@company.com",
+              department: "Engineering",
+              status: "active",
+              joinDate: "2019-04-12",
+              salary: 105000,
+            },
+            {
+              id: "13",
+              name: "Maria Garcia",
+              email: "maria.garcia@company.com",
+              department: "Marketing",
+              status: "active",
+              joinDate: "2021-10-25",
+              salary: 69000,
+            },
+            {
+              id: "14",
+              name: "Nathan Martin",
+              email: "nathan.martin@company.com",
+              department: "HR",
+              status: "inactive",
+              joinDate: "2018-07-19",
+              salary: 64000,
+            },
+            {
+              id: "15",
+              name: "Olivia Lee",
+              email: "olivia.lee@company.com",
+              department: "Sales",
+              status: "active",
+              joinDate: "2020-01-08",
+              salary: 79000,
+            },
+          ],
+          pagination: {
+            currentPage: 1,
+            pageSize: 15,
+            totalPages: 2,
+            totalRows: 30,
+          },
+        },
+        toolInput: {},
+        widgetState: null,
+        theme: "light",
+
+        setWidgetState: function (state) {
+          console.log("Widget state updated:", state);
+          this.widgetState = state;
+        },
+
+        callTool: async function (toolName, args) {
+          console.log(`Tool called: ${toolName}`, args);
+
+          // Simulate different tool responses
+          if (toolName === "get_page") {
+            alert(
+              `Would fetch page ${args.page} with ${args.pageSize} rows per page`
+            );
+          } else if (toolName === "filter_data") {
+            alert(`Would filter by:\n${JSON.stringify(args, null, 2)}`);
+          } else if (toolName === "search_data") {
+            alert(
+              `Would search for: "${args.query}"\nIn fields: ${args.fields.join(
+                ", "
+              )}`
+            );
+          }
+
+          return { success: true };
+        },
+      };
+
+      // Dispatch the set_globals event
+      setTimeout(() => {
+        const event = new CustomEvent("openai:set_globals", {
+          detail: {
+            globals: window.openai,
+          },
+        });
+        window.dispatchEvent(event);
+      }, 100);
+    </script>
+
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>

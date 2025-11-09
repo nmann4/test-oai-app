@@ -259,7 +259,8 @@ async function handleSseRequest(res: ServerResponse) {
 
   transport.onclose = async () => {
     sessions.delete(sessionId);
-    await server.close();
+    // Don't call server.close() here - it creates infinite recursion
+    // The server will be cleaned up when the session is deleted
   };
 
   transport.onerror = (error) => {

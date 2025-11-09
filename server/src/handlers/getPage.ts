@@ -54,12 +54,16 @@ export async function getPageHandler(args: GetPageArgs) {
   };
 
   return {
-    structuredContent: output,
     content: [
       {
         type: "text",
-        text: `Filtered results: ${rows.length} rows (page ${page} of ${output.pagination.totalPages})`,
+        text: `Showing ${rows.length} rows (page ${page} of ${output.pagination.totalPages})`,
       },
     ],
+    structuredContent: output,
+    _meta: {
+      "openai/toolInvocation/invoking": "Loading page...",
+      "openai/toolInvocation/invoked": "Page loaded",
+    },
   };
 }

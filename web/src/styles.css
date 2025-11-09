@@ -1,5 +1,17 @@
 /* styles.css - Component styles */
 
+/* Override AG Grid font loading to prevent CSP violations */
+.ag-theme-alpine,
+.ag-theme-alpine-dark {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+}
+
+/* Disable AG Grid icon fonts that use base64 data URIs */
+.ag-icon {
+  font-family: inherit !important;
+}
+
 .datagrid-container {
   padding: 20px;
   font-family: system-ui, -apple-system, sans-serif;

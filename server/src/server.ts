@@ -98,6 +98,7 @@ function createDataGridServer(): Server {
               "openai/widgetPrefersBorder": true,
               "openai/widgetDomain": "https://chatgpt.com",
               "openai/widgetCSP": {
+                // Empty arrays mean we're using only inline styles/scripts
                 connect_domains: [],
                 resource_domains: [],
               },

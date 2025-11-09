@@ -27,15 +27,16 @@ export async function getDataHandler(args: {
   };
 
   return {
-    structuredContent: output,
     content: [
       {
         type: "text",
-        text: `Loaded ${rows.length} rows (page ${page} of ${output.pagination.totalPages})`,
+        text: `Showing ${rows.length} rows (page ${page} of ${output.pagination.totalPages})`,
       },
     ],
+    structuredContent: output,
     _meta: {
-      loadedAt: new Date().toISOString(),
+      "openai/toolInvocation/invoking": "Loading data...",
+      "openai/toolInvocation/invoked": "Data loaded",
     },
   };
 }
